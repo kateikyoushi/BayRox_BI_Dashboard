@@ -1,0 +1,257 @@
+BAYROX BI DATABASE ENTITIES AND ATTRIBUTES
+=============================================
+
+ENTITY: DimDate
+------------------------------
+  - DateID (BIGINT)
+  - FullDate (DATE)
+  - DayOfWeek (BIGINT)
+  - DayName (TEXT)
+  - IsWeekend (TEXT)
+  - Month (BIGINT)
+  - MonthName (TEXT)
+  - Quarter (BIGINT)
+  - Year (BIGINT)
+  - IsHoliday (TEXT)
+  - HolidayName (TEXT)
+  - WeekOfYear (BIGINT)
+  - Season (TEXT)
+
+ENTITY: DimTime
+------------------------------
+  - TimeID (BIGINT)
+  - Hour (BIGINT)
+  - Minute (BIGINT)
+  - TimeOfDay (TEXT)
+  - IsPeakHour (TEXT)
+
+ENTITY: DimRideType
+------------------------------
+  - RideTypeID (BIGINT)
+  - RideName (TEXT)
+  - RideCategory (TEXT)
+  - Capacity (BIGINT)
+  - MinimumPax (BIGINT)
+  - StandardPrice (BIGINT)
+  - DurationMinutes (BIGINT)
+  - AgeRequirement (BIGINT)
+
+ENTITY: DimEquipment
+------------------------------
+  - EquipmentID (BIGINT)
+  - RideTypeID (BIGINT)
+  - EquipmentName (TEXT)
+  - PurchaseDate (DATETIME)
+  - PurchaseCost (BIGINT)
+  - CurrentStatus (TEXT)
+  - LastMaintenanceDate (DATETIME)
+  - EquipmentAge (FLOAT)
+
+ENTITY: DimCustomer
+------------------------------
+  - CustomerID (BIGINT)
+  - CustomerName (TEXT)
+  - ContactNumber (TEXT)
+  - Email (TEXT)
+  - DateOfBirth (DATE)
+  - AgeGroup (TEXT)
+  - CustomerType (TEXT)
+  - FirstVisitDate (DATE)
+  - TotalLifetimeSpend (BIGINT)
+  - Address (TEXT)
+  - PreferredContactMethod (TEXT)
+  - MarketingOptIn (TEXT)
+  - ReferralSource (TEXT)
+
+ENTITY: DimStaff
+------------------------------
+  - StaffID (BIGINT)
+  - StaffName (TEXT)
+  - Role (TEXT)
+  - HireDate (DATETIME)
+  - HourlyRate (BIGINT)
+  - IsActive (TEXT)
+
+ENTITY: DimPaymentMethod
+------------------------------
+  - PaymentMethodID (BIGINT)
+  - PaymentType (TEXT)
+  - ProcessingFee (FLOAT)
+
+ENTITY: DimWeather
+------------------------------
+  - WeatherID (BIGINT)
+  - DateID (BIGINT)
+  - Temperature (FLOAT)
+  - WeatherCondition (TEXT)
+  - WindSpeed (FLOAT)
+  - IsOperational (TEXT)
+
+ENTITY: DimPromotion
+------------------------------
+  - PromotionID (BIGINT)
+  - PromotionName (TEXT)
+  - PromotionType (TEXT)
+  - DiscountPercentage (FLOAT)
+  - DiscountAmount (FLOAT)
+  - StartDate (TEXT)
+  - EndDate (TEXT)
+  - IsActive (TEXT)
+  - TargetRideType (TEXT)
+  - MinimumPax (BIGINT)
+  - Description (TEXT)
+
+ENTITY: FactBooking
+------------------------------
+  - BookingID (BIGINT)
+  - CustomerID (BIGINT)
+  - RideTypeID (BIGINT)
+  - EquipmentID (BIGINT)
+  - DateID (BIGINT)
+  - TimeID (BIGINT)
+  - StaffID (BIGINT)
+  - PaymentMethodID (BIGINT)
+  - PromotionID (FLOAT)
+  - NumberOfPax (BIGINT)
+  - BookingDateTime (DATETIME)
+  - ServiceStartTime (DATETIME)
+  - ServiceEndTime (DATETIME)
+  - ActualDurationMinutes (BIGINT)
+  - UnitPrice (BIGINT)
+  - TotalAmount (BIGINT)
+  - DiscountAmount (FLOAT)
+  - NetAmount (FLOAT)
+  - PaymentStatus (TEXT)
+  - BookingSource (TEXT)
+  - HasMinorConsent (TEXT)
+  - SessionID (TEXT)
+  - DueDate (DATE)
+  - PaidDate (DATE)
+  - OutstandingAmount (FLOAT)
+  - QueuePosition (BIGINT)
+  - EstimatedWaitTime (BIGINT)
+  - ActualWaitTime (BIGINT)
+  - ConfirmationMethod (TEXT)
+
+ENTITY: FactRevenue
+------------------------------
+  - RevenueID (BIGINT)
+  - DateID (BIGINT)
+  - TimeID (BIGINT)
+  - RideTypeID (TEXT)
+  - PaymentMethodID (BIGINT)
+  - StaffID (TEXT)
+  - TotalSales (BIGINT)
+  - TotalDiscounts (FLOAT)
+  - NetRevenue (FLOAT)
+  - NumberOfTransactions (BIGINT)
+  - AverageTransactionValue (FLOAT)
+  - RevenueTarget (FLOAT)
+  - VarianceFromTarget (FLOAT)
+  - OpeningCashBalance (FLOAT)
+  - ClosingCashBalance (FLOAT)
+  - BankDeposit (FLOAT)
+  - CashOnHand (FLOAT)
+  - VarianceAmount (FLOAT)
+  - GCashTotal (FLOAT)
+  - CreditCardTotal (FLOAT)
+
+ENTITY: FactExpense
+------------------------------
+  - ExpenseID (BIGINT)
+  - DateID (BIGINT)
+  - EquipmentID (BIGINT)
+  - StaffID (BIGINT)
+  - ExpenseType (TEXT)
+  - ExpenseCategory (TEXT)
+  - Amount (FLOAT)
+  - Description (TEXT)
+  - ApprovedBy (TEXT)
+
+ENTITY: FactEquipmentUsage
+------------------------------
+  - UsageID (BIGINT)
+  - EquipmentID (BIGINT)
+  - DateID (BIGINT)
+  - TimeID (BIGINT)
+  - BookingID (BIGINT)
+  - OperatingHours (FLOAT)
+  - IdleHours (FLOAT)
+  - MaintenanceHours (FLOAT)
+  - NumberOfTrips (BIGINT)
+  - FuelConsumed (FLOAT)
+  - UtilizationRate (FLOAT)
+
+ENTITY: FactMaintenance
+------------------------------
+  - MaintenanceID (BIGINT)
+  - EquipmentID (BIGINT)
+  - DateID (BIGINT)
+  - StaffID (BIGINT)
+  - MaintenanceType (TEXT)
+  - StartDateTime (DATETIME)
+  - EndDateTime (DATETIME)
+  - DowntimeHours (FLOAT)
+  - Cost (FLOAT)
+  - PartsReplaced (TEXT)
+  - NextScheduledMaintenance (DATETIME)
+
+ENTITY: FactCustomerFeedback
+------------------------------
+  - FeedbackID (BIGINT)
+  - CustomerID (BIGINT)
+  - BookingID (BIGINT)
+  - DateID (BIGINT)
+  - RideTypeID (BIGINT)
+  - SatisfactionScore (BIGINT)
+  - NPSScore (BIGINT)
+  - ReviewText (TEXT)
+  - ComplaintType (TEXT)
+  - ResolutionStatus (TEXT)
+  - ResponseTime (FLOAT)
+
+ENTITY: FactStaffPerformance
+------------------------------
+  - PerformanceID (BIGINT)
+  - StaffID (BIGINT)
+  - DateID (BIGINT)
+  - HoursWorked (FLOAT)
+  - BookingsProcessed (BIGINT)
+  - RevenueGenerated (FLOAT)
+  - CustomerCompliments (BIGINT)
+  - CustomerComplaints (BIGINT)
+  - SafetyIncidentCount (BIGINT)
+  - IncidentSeverity (TEXT)
+  - RootCauseCategory (TEXT)
+  - ProductivityRate (FLOAT)
+
+ENTITY: FactInquiry
+------------------------------
+  - InquiryID (BIGINT)
+  - DateID (BIGINT)
+  - TimeID (BIGINT)
+  - StaffID (BIGINT)
+  - RideTypeID (BIGINT)
+  - InquirySource (TEXT)
+  - InquiryStatus (TEXT)
+  - DeclineReason (TEXT)
+  - ConvertedBookingID (FLOAT)
+  - ResponseTime (FLOAT)
+  - NumberOfPaxInquired (BIGINT)
+  - EstimatedValue (BIGINT)
+
+ENTITY: FactStaffTraining
+------------------------------
+  - TrainingID (BIGINT)
+  - StaffID (BIGINT)
+  - DateID (BIGINT)
+  - TrainingType (TEXT)
+  - TrainingProvider (TEXT)
+  - TrainingDuration (FLOAT)
+  - CompletionDate (DATETIME)
+  - Score (FLOAT)
+  - PassStatus (TEXT)
+  - CertificationNumber (TEXT)
+  - CertificationExpiry (DATETIME)
+  - Cost (FLOAT)
+  - Instructor (TEXT)
